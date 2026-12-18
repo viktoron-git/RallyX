@@ -19,12 +19,12 @@ from forms import CreatePostForm, RegisterForm, LoginForm, CommentForm
 load_dotenv()
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.getenv("CSRF")
+app.config['SECRET_KEY'] = os.environ.get("CSRF_KEY")
 ckeditor = CKEditor(app)
 Bootstrap5(app)
 
-MY_EMAIL = os.getenv("MY_EMAIL")
-MY_PASSWORD = os.getenv("MY_PASSWORD")
+MY_EMAIL = os.environ.get("MY_EMAIL")
+MY_PASSWORD = os.environ.get("MY_PASSWORD")
 
 # configuring flask login
 login = LoginManager()
@@ -38,7 +38,7 @@ def load_user(user_id):
 class Base(DeclarativeBase):
     pass
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///posts.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("DB_URI",'sqlite:///posts.db')
 db = SQLAlchemy(model_class=Base)
 db.init_app(app)
 
@@ -262,4 +262,4 @@ def date_update(post_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5002, use_reloader=False)
+    app.run(debug=False)
